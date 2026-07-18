@@ -8,8 +8,9 @@ import { Card, CardBody, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/Reveal";
 import { Stagger } from "@/components/motion/Stagger";
-import { degrees, certifications, awards } from "@/content/credentials";
-import { engagementCount } from "@/content/engagements";
+import { Check } from "lucide-react";
+import { degrees, certifications, awards, affiliations } from "@/content/credentials";
+import { engagementCount, organisationSummaries } from "@/content/engagements";
 import { bookingHref, siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -147,20 +148,71 @@ export default function AboutPage() {
               <p>
                 He was named Tech Personality of the Year Ghana at the 2023 Ghana Youth Awards, and
                 received the Global Sustainability Champion Award in both 2024 and 2025. He has
-                delivered {engagementCount} training and speaking engagements for mining operations,
-                development organisations, hospitals, colleges, regulators, and diplomatic
-                programmes — several in partnership with Mobile Web Ghana.
-              </p>
-              <p>
-                Alongside AITS, he serves as Country Head for Ghana at The ESG Institute (UK) and as
-                a Lead Instructor with GENERATION at Mobile Web Ghana.
+                delivered {engagementCount} training and speaking engagements across mining,
+                development, healthcare, education, government, and media.
               </p>
             </Reveal>
 
             <Reveal delay={0.15}>
-              <Button asChild variant="ghost" className="mt-8">
-                <Link href="/training">See the full engagement record</Link>
-              </Button>
+              <h3 className="mt-10 font-heading text-lg font-bold">
+                Organisations trained and addressed
+              </h3>
+              <p className="mt-2 text-small text-gray-500 dark:text-off-white/70">
+                Engagements delivered through a partner organisation are marked as such. These are
+                training and speaking engagements, not AITS client relationships.
+              </p>
+              <ul className="mt-5 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                {organisationSummaries.map((item) => (
+                  <li key={item.organisation} className="text-small">
+                    <span className="text-gray-500 dark:text-off-white/85">
+                      {item.organisation}
+                    </span>
+                    {item.partners.length > 0 && (
+                      <span className="block text-gray-500/80 italic dark:text-off-white/55">
+                        in partnership with {item.partners.join(" and ")}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={0.2}>
+              <h3 className="mt-10 font-heading text-lg font-bold">Roles and affiliations</h3>
+              <ul className="mt-5 space-y-3">
+                {affiliations.map((item) => (
+                  <li key={`${item.role}-${item.organisation}`} className="flex gap-3">
+                    <Check
+                      className="mt-1 h-5 w-5 shrink-0 text-green-700 dark:text-teal-400"
+                      aria-hidden="true"
+                    />
+                    <span className="text-gray-500 dark:text-off-white/80">
+                      <span className="font-semibold text-charcoal dark:text-off-white">
+                        {item.role}
+                      </span>{" "}
+                      — {item.organisation}
+                      {item.since && <span className="text-small"> (since {item.since})</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={0.25}>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Button asChild variant="ghost">
+                  <Link href="/training">See the full engagement record</Link>
+                </Button>
+                <Button asChild variant="ghost">
+                  <a
+                    href={siteConfig.social.founderLinkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Eric Appiah on LinkedIn
+                  </a>
+                </Button>
+              </div>
             </Reveal>
           </div>
         </div>

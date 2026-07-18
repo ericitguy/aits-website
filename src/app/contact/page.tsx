@@ -55,7 +55,11 @@ export default function ContactPage() {
               </ContactRow>
 
               <ContactRow icon={<MapPin className="h-5 w-5" aria-hidden="true" />} label="Office">
-                {siteConfig.contact.address}
+                {siteConfig.contact.addressLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
               </ContactRow>
             </address>
 

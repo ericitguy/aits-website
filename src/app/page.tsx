@@ -15,7 +15,9 @@ import {
   WhyAits,
   WorkPreview,
 } from "@/components/sections/blocks";
+import { GalleryGrid } from "@/components/sections/Gallery";
 import { engagements } from "@/content/engagements";
+import { homepageGallery } from "@/content/gallery";
 import { bookingHref } from "@/content/site";
 
 export default function HomePage() {
@@ -49,6 +51,23 @@ export default function HomePage() {
           </Button>
         </Reveal>
       </Section>
+
+      {/* Renders only once photographs exist — see src/content/gallery.ts */}
+      {homepageGallery.length > 0 && (
+        <Section tone="muted">
+          <SectionHeader
+            eyebrow="Gallery"
+            title="From the room"
+            description="Training sessions, workshops, and speaking engagements delivered across Ghana and beyond."
+          />
+          <GalleryGrid images={homepageGallery} />
+          <Reveal delay={0.15}>
+            <Button asChild variant="ghost" className="mt-10">
+              <Link href="/gallery">See the full gallery</Link>
+            </Button>
+          </Reveal>
+        </Section>
+      )}
 
       <Process />
       <WhyAits />

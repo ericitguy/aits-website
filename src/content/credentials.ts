@@ -7,9 +7,14 @@ import type { Credential } from "./schema";
 export const credentials: Credential[] = [
   // Degrees and formal education
   {
+    /**
+     * Recorded as "Harvard Online" on the CV. Written as "Harvard
+     * University (Harvard Online)" so the institution is named accurately
+     * without implying a university degree programme.
+     */
     kind: "degree",
     title: "Data Science and AI Principles",
-    issuer: "Harvard Online",
+    issuer: "Harvard University (Harvard Online)",
     year: 2026,
   },
   {
@@ -175,6 +180,46 @@ export const credentials: Credential[] = [
     year: 2023,
   },
 ];
+
+/**
+ * The AI credentials Eric leads with, in the order he wants them shown.
+ * Used by the founder sections on the homepage and About page.
+ */
+export const headlineAiCredentials: Credential[] = [
+  "Data Science and AI Principles",
+  "Certified in AI Security and Governance",
+  "Masterclass on Artificial Intelligence",
+  "West African Regional AI Training",
+]
+  .map((title) => credentials.find((c) => c.title === title))
+  .filter((c): c is Credential => c !== undefined);
+
+/**
+ * Roles held outside AITS. These are memberships and volunteer positions,
+ * not client relationships — see spec section 1.
+ */
+export const affiliations = [
+  {
+    role: "Volunteer Trainer",
+    organisation: "US Embassy Ghana American Spaces (American Corner)",
+    since: "2024",
+  },
+  {
+    role: "Member",
+    organisation: "International Panel of Sustainability Experts",
+    since: null,
+  },
+  {
+    role: "Country Head, Ghana",
+    organisation: "The ESG Institute, United Kingdom",
+    since: "2025",
+  },
+  {
+    role: "Lead Instructor, Digital Marketing",
+    organisation: "GENERATION — Mobile Web Ghana",
+    since: "2025",
+  },
+] as const;
 
 export const awards: Credential[] = credentials.filter((c) => c.kind === "award");
 export const degrees: Credential[] = credentials.filter((c) => c.kind === "degree");

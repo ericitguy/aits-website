@@ -316,3 +316,35 @@ export const engagementCount: number = engagements.length;
 export const engagementOrganisations: string[] = Array.from(
   new Set(engagements.map((e) => e.organisation)),
 ).sort();
+
+export interface OrganisationSummary {
+  organisation: string;
+  /** Delivery partners, where the work was not engaged directly. */
+  partners: string[];
+  count: number;
+}
+
+/**
+ * Organisations trained or spoken for, with delivery partners preserved.
+ *
+ * The `partners` array is what keeps this list honest: rendering these
+ * names without it would present them as AITS clients, which they are
+ * not. See spec section 1.
+ */
+export const organisationSummaries: OrganisationSummary[] = Array.from(
+  engagements.reduce((map, engagement) => {
+    const existing = map.get(engagement.organisation) ?? {
+      organisation: engagement.organisation,
+      partners: [] as string[],
+      count: 0,
+    };
+    existing.count += 1;
+    if (engagement.partner && !existing.partners.includes(engagement.partner)) {
+      existing.partners.push(engagement.partner);
+    }
+    map.set(engagement.organisation, existing);
+    return map;
+  }, new Map<string, OrganisationSummary>()),
+)
+  .map(([, value]) => value)
+  .sort((a, b) => b.count - a.count || a.organisation.localeCompare(b.organisation));

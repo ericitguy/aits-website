@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/industries", priority: 0.8 },
     { path: "/training", priority: 0.9 },
     { path: "/work", priority: 0.7 },
+    { path: "/gallery", priority: 0.5 },
     { path: "/about", priority: 0.7 },
     { path: "/insights", priority: 0.6 },
     { path: "/contact", priority: 0.8 },

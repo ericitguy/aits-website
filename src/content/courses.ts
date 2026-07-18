@@ -10,7 +10,7 @@ export const courses: Course[] = [
     title: "Executive AI",
     audience: "Boards, executives, and senior leadership",
     format: "hybrid",
-    duration: "Half day",
+    duration: "3 to 5 days",
     summary:
       "A briefing for leadership on where AI creates value, where it does not, and what a board should be asking before approving AI investment.",
     modules: [
@@ -25,7 +25,7 @@ export const courses: Course[] = [
     title: "AI Masterclass for Managers",
     audience: "Middle management and team leads",
     format: "hybrid",
-    duration: "One to two days",
+    duration: "3 to 5 days",
     summary:
       "Hands-on training for managers who need to apply AI in their own function and guide their teams in using it responsibly.",
     modules: [
@@ -40,7 +40,7 @@ export const courses: Course[] = [
     title: "Prompt Engineering",
     audience: "Professionals using AI tools in daily work",
     format: "hybrid",
-    duration: "One day",
+    duration: "3 to 5 days",
     summary:
       "Practical instruction in getting reliable, repeatable results from AI tools, including where output must be checked and why.",
     modules: [
@@ -55,7 +55,7 @@ export const courses: Course[] = [
     title: "AI for Human Resources",
     audience: "HR teams and people managers",
     format: "hybrid",
-    duration: "One day",
+    duration: "3 to 5 days",
     summary:
       "AI applied to recruitment, onboarding, policy, and employee communication, with attention to fairness and personal data obligations.",
     modules: [
@@ -70,7 +70,7 @@ export const courses: Course[] = [
     title: "AI for Finance",
     audience: "Finance teams and analysts",
     format: "hybrid",
-    duration: "One day",
+    duration: "3 to 5 days",
     summary:
       "AI applied to analysis, reporting, reconciliation, and forecasting, with emphasis on verification and control.",
     modules: [
@@ -85,7 +85,7 @@ export const courses: Course[] = [
     title: "AI for Marketing",
     audience: "Marketing and communications teams",
     format: "hybrid",
-    duration: "One day",
+    duration: "3 to 5 days",
     summary:
       "AI applied to content production, campaign development, and customer engagement, without losing brand voice or accuracy.",
     modules: [
@@ -100,7 +100,7 @@ export const courses: Course[] = [
     title: "AI Governance and Responsible AI",
     audience: "Risk, compliance, legal, and technology leadership",
     format: "hybrid",
-    duration: "One day",
+    duration: "3 to 5 days",
     summary:
       "Establishing an internal position on acceptable use, data handling, disclosure, and human oversight before informal practice sets the precedent.",
     modules: [
@@ -115,7 +115,7 @@ export const courses: Course[] = [
     title: "Cybersecurity Awareness",
     audience: "All staff",
     format: "hybrid",
-    duration: "Half day",
+    duration: "3 to 5 days",
     summary:
       "Practical security awareness focused on the attacks staff actually receive, rather than generic security theory.",
     modules: [
@@ -130,7 +130,7 @@ export const courses: Course[] = [
     title: "AI and Digital Skills for SMEs",
     audience: "Small business owners and their teams",
     format: "hybrid",
-    duration: "One to two days",
+    duration: "3 to 5 days",
     summary:
       "Foundational digital and AI skills for small businesses, delivered in plain language for teams without technical backgrounds.",
     modules: [

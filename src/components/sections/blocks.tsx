@@ -9,7 +9,7 @@ import { Counter } from "@/components/motion/Counter";
 import { SectionHeader, Section } from "./SectionHeader";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
-import { awards } from "@/content/credentials";
+import { awards, headlineAiCredentials } from "@/content/credentials";
 import { engagementCount } from "@/content/engagements";
 import { liveSites, caseStudies } from "@/content/projects";
 import { bookingHref } from "@/content/site";
@@ -128,10 +128,11 @@ export function FounderIntro() {
           <Reveal delay={0.1}>
             <ul className="mt-8 space-y-3">
               {[
-                "Tech Personality of the Year Ghana 2023 (Ghana Youth Awards)",
+                ...headlineAiCredentials.map((c) => `${c.title} — ${c.issuer}`),
+                "Prompt Engineering and Programming with OpenAI — Columbia University",
                 "MSc Cybersecurity and Digital Forensics; MSc Environmental Sustainability",
-                "Accredited Cybersecurity Professional, Ghana Cybersecurity Authority",
-                "Prompt Engineering and Programming with OpenAI, Columbia University",
+                "Accredited Cybersecurity Professional — Ghana Cybersecurity Authority",
+                "Tech Personality of the Year Ghana 2023 — Ghana Youth Awards",
                 `${engagementCount} training and speaking engagements delivered`,
               ].map((item) => (
                 <li key={item} className="flex gap-3">

@@ -21,7 +21,7 @@ export function OrganizationJsonLd() {
         telephone: [siteConfig.contact.phone, siteConfig.contact.phoneAlt],
         address: {
           "@type": "PostalAddress",
-          streetAddress: "House 216, GA East",
+          streetAddress: "Presidential Floor (9th Floor), Mövenpick Ambassador Hotel",
           addressLocality: "Accra",
           addressCountry: "GH",
         },
@@ -31,7 +31,7 @@ export function OrganizationJsonLd() {
         ],
         founder: { "@id": `${siteConfig.url}/#founder` },
         foundingDate: "2025-01",
-        sameAs: [siteConfig.social.linkedin],
+        sameAs: [siteConfig.social.linkedin, siteConfig.social.facebook],
       },
       {
         "@type": "Person",
@@ -41,7 +41,7 @@ export function OrganizationJsonLd() {
         worksFor: { "@id": `${siteConfig.url}/#organization` },
         url: `${siteConfig.url}/about`,
         image: `${siteConfig.url}/eric-appiah.png`,
-        sameAs: [siteConfig.social.linkedin],
+        sameAs: [siteConfig.social.founderLinkedin],
         alumniOf: degrees.map((degree) => ({
           "@type": "EducationalOrganization",
           name: degree.issuer,
