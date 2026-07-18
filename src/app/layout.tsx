@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { OrganizationJsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/content/site";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <OrganizationJsonLd />
         <ThemeProvider>
           <SkipLink />
           <Header />
