@@ -72,10 +72,7 @@ There is no "Trusted By" client logo carousel in phase one. It is replaced by a 
 | `/services/web-development` | Corporate, e-commerce, education, government portals |
 | `/services/digital-marketing` | SEO, PPC, social, marketing automation |
 | `/industries` | Overview of all thirteen sectors |
-| `/industries/mining` | Full page |
-| `/industries/government` | Full page |
-| `/industries/healthcare` | Full page |
-| `/industries/banking` | Full page |
+| `/industries/[sector]` | All thirteen built as full pages: government, mining, healthcare, banking, insurance, education, manufacturing, logistics, ngos, retail, construction, agriculture, hospitality |
 | `/training` | Course catalogue, engagement record, booking |
 | `/work` | Live-site grid plus anonymised case studies |
 | `/about` | Company story, founder credentials, awards, engagements |
@@ -87,7 +84,7 @@ There is no "Trusted By" client logo carousel in phase one. It is replaced by a 
 ### Departures from the original brief
 
 - **AI Training promoted to a first-class service page.** It is the most evidenced offer in the record and the best target for paid traffic.
-- **Four industry pages, not thirteen.** Thin duplicated sector pages are treated as low-value by search engines and dilute authority. The remaining nine appear as cards on `/industries` without individual pages until there is something specific to say.
+- **All thirteen industry pages built** (decision by Eric, 2026-07-18, overriding the earlier four-page recommendation). The risk this carries is that near-duplicate sector pages are treated as low-value by search engines. **Mitigation, binding:** each page must carry genuinely sector-specific content — the regulatory context, the named systems and workflows of that sector, and the specific problems AITS addresses within it. No page is shipped as a find-and-replace of another. If a sector cannot support distinct content, it is cut back to a card on `/industries` rather than shipped thin.
 - **Penetration testing scoped carefully.** The cybersecurity page is built around assessment, ISO 27001 readiness, and awareness training. Penetration testing is framed as a scoped engagement rather than a productised offer. **Open item:** confirm that Ghana Cybersecurity Authority accreditation covers commercial offensive testing before advertising it.
 - **No live chat in phase one.** An unstaffed chat widget damages trust with enterprise buyers.
 - **No client logo carousel** (see attribution rules).
@@ -116,22 +113,28 @@ There is no "Trusted By" client logo carousel in phase one. It is replaced by a 
 
 ### Palette
 
+Derived from the AITS logo (green-to-teal gradient wordmark), decision by Eric 2026-07-18. The brief's original navy/cyan/violet scheme is superseded — it conflicted with the mark.
+
 | Token | Value | Use |
 |---|---|---|
-| `navy-900` | `#071B34` | Primary dark surface |
-| `navy-800` | `#0E2A4E` | Layered dark surface |
-| `navy-700` | `#153A6C` | Borders, tertiary dark |
-| `blue-600` | `#1F6FEB` | Primary action |
-| `cyan-400` | `#22D3EE` | Accent, active states |
-| `violet-600` | `#7C3AED` | Gradient second stop, AI sections only |
+| `petrol-900` | `#0A3B4D` | Primary dark surface |
+| `petrol-800` | `#0F4C63` | Layered dark surface (sampled from logo terminus) |
+| `petrol-700` | `#166480` | Borders, tertiary dark |
+| `green-600` | `#0E8A3E` | Primary action, sampled from logo origin |
+| `green-500` | `#12A34B` | Hover state, lighter accent |
+| `teal-400` | `#22D3B8` | Small highlights, active states |
 | `white` | `#FFFFFF` | Light surface |
-| `gray-50` | `#F5F7FA` | Alternating section background |
-| `gray-500` | `#8A97A8` | Secondary text |
-| `charcoal` | `#1A1A1A` | Body text on light |
+| `gray-50` | `#F4F7F6` | Alternating section background |
+| `gray-500` | `#7F8C90` | Secondary text |
+| `charcoal` | `#14201F` | Body text on light |
 
-Cyan and violet are accents, not surfaces. Gradients appear in no more than four places sitewide. Restraint is the signal of seniority — the failure mode is gradient-everywhere, which reads as consumer crypto rather than enterprise consultancy.
+**Signature gradient:** `#0E8A3E → #0F4C63`, matching the logo. Reserved for the hero, the CTA band, and section-header accent rules — no more than four uses sitewide.
 
-**Pending:** palette to be reconciled against the AITS logo once supplied.
+**Violet is dropped.** Cyan is replaced by teal `#22D3B8` as a small highlight only, never a surface. Restraint is the signal of seniority — the failure mode is gradient-everywhere, which reads as consumer crypto rather than enterprise consultancy.
+
+**Positioning note:** the green is a genuine differentiator. The consulting sector defaults to blue; a teal-green enterprise brand is distinctive in the Ghanaian market and quietly reinforces Eric's ESG and sustainability credentials, which no competing Accra IT consultancy holds.
+
+**Contrast check required at build:** white on `#0E8A3E` measures approximately 3.9:1, which **fails** WCAG AA for body-size text. Primary buttons therefore use white on `#0B6F32` (a deepened green) or dark text on green, verified before shipping. Green is used for large text and UI surfaces, not small body copy.
 
 ### Typography
 
@@ -173,7 +176,7 @@ Included. The palette is navy-native, so the incremental cost is low.
 
 4.5:1 minimum contrast on body text, visible focus indicators, semantic landmarks, skip link, labelled form fields, full keyboard operability, reduced-motion support.
 
-**Note:** white on `#1F6FEB` measures ~4.6:1 — passing but tight. Primary buttons use white on a deepened blue for margin.
+**Note:** white on the brand green `#0E8A3E` fails AA at body size (~3.9:1). See the contrast requirement in the palette section — buttons use the deepened `#0B6F32`, and green is never used behind small white text.
 
 ---
 
@@ -266,12 +269,12 @@ All service, industry, about, and training page copy is drafted from CV material
 
 | Asset | Status | Notes |
 |---|---|---|
-| AITS logo | **Required** | SVG preferred; palette reconciles to it |
+| AITS logo | **Received** (PNG, 2026-07-18) | Green-to-teal gradient wordmark with circuit-node motif. **SVG still wanted** — the PNG will not scale cleanly in the header or on retina displays |
+| Domain | **Confirmed** | `aitsapp.com` |
 | Founder headshot | **Required** | Highest-impact asset given founder-led positioning |
 | Public URLs of sites built | **Required** | Live-work grid |
 | 2–3 projects for anonymised write-up | **Required** | Client need, action taken, outcome |
-| Business email on own domain | **Strongly recommended** | A Gmail address in the footer undercuts enterprise positioning more than any design choice can compensate for |
-| Domain name | **Required** | Registered or to be purchased |
+| Business email on own domain | **Strongly recommended** | Now straightforward: `eric@aitsapp.com` or `hello@aitsapp.com`. A Gmail address in the footer undercuts enterprise positioning more than any design choice can compensate for |
 | Calendly / Cal.com account | Recommended | Otherwise CTA routes to contact form |
 | Mailing list tool | Optional | Otherwise newsletter is deferred |
 | Confirmed AITS clients with naming permission | Optional | Unlocks a named-client section later |
@@ -298,9 +301,10 @@ Results are reported as observed, including any failures.
 
 ## 8. Open Items
 
-1. AITS logo file — blocks final palette and header
-2. Confirmation that cybersecurity accreditation covers commercial penetration testing
-3. Decision on whether Insights will be maintained monthly
-4. Domain and business email
-5. Founder headshot
-6. Live site URLs and case study material
+1. SVG version of the logo (PNG usable meanwhile; will trace a vector wordmark if none exists)
+3. Confirmation that cybersecurity accreditation covers commercial penetration testing
+4. Decision on whether Insights will be maintained monthly
+5. Business email on `aitsapp.com`
+6. Founder headshot
+7. Live site URLs and case study material
+8. Client logos — Eric will supply later, subject to the §1 attribution rules (permission required before any logo is shown in a client context)
