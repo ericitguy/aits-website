@@ -125,7 +125,7 @@ Derived from the AITS logo (green-to-teal gradient wordmark), decision by Eric 2
 | `teal-400` | `#22D3B8` | Small highlights, active states |
 | `white` | `#FFFFFF` | Light surface |
 | `gray-50` | `#F4F7F6` | Alternating section background |
-| `gray-500` | `#7F8C90` | Secondary text |
+| `gray-500` | `#5F6E71` | Secondary text (revised 2026-07-18: the original `#7F8C90` measured 3.47:1 on white and failed AA) |
 | `charcoal` | `#14201F` | Body text on light |
 
 **Signature gradient:** `#0E8A3E → #0F4C63`, matching the logo. Reserved for the hero, the CTA band, and section-header accent rules — no more than four uses sitewide.
@@ -134,7 +134,19 @@ Derived from the AITS logo (green-to-teal gradient wordmark), decision by Eric 2
 
 **Positioning note:** the green is a genuine differentiator. The consulting sector defaults to blue; a teal-green enterprise brand is distinctive in the Ghanaian market and quietly reinforces Eric's ESG and sustainability credentials, which no competing Accra IT consultancy holds.
 
-**Contrast check required at build:** white on `#0E8A3E` measures approximately 3.9:1, which **fails** WCAG AA for body-size text. Primary buttons therefore use white on `#0B6F32` (a deepened green) or dark text on green, verified before shipping. Green is used for large text and UI surfaces, not small body copy.
+**Contrast, measured 2026-07-18** (an earlier estimate of ~3.9:1 in this document was wrong; these are computed values):
+
+| Pair | Ratio | Result |
+|---|---|---|
+| White on `#0E8A3E` (brand green) | 4.45:1 | **Fails** AA (needs 4.5) |
+| White on `#0B6F32` (button green) | 6.30:1 | Passes |
+| `#5F6E71` on white | 5.31:1 | Passes |
+| `#14201F` on `#F4F7F6` | 15.51:1 | Passes |
+| White on `#0A3B4D` | 12.03:1 | Passes |
+| `#E8EDEC` on `#0A3B4D` (dark mode body) | 10.17:1 | Passes |
+| `#22D3B8` on `#0A3B4D` (dark mode accent) | 6.35:1 | Passes |
+
+Primary buttons therefore use `#0B6F32`. The brand green is reserved for large text and UI surfaces, never small body copy.
 
 ### Typography
 

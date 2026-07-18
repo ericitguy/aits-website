@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-petrol-900: #0a3b4d;
+  --color-petrol-800: #0f4c63;
+  --color-petrol-700: #166480;
+  --color-green-700: #0b6f32;
+  --color-green-600: #0e8a3e;
+  --color-green-500: #12a34b;
+  --color-teal-400: #22d3b8;
+  --color-gray-50: #f4f7f6;
+  --color-gray-500: #5f6e71;
+  --color-charcoal: #14201f;
+  --color-off-white: #e8edec;
+
+  --font-heading: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  --text-display: 3.75rem;
+  --text-h1: 3rem;
+  --text-h2: 2.25rem;
+  --text-h3: 1.5rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--color-charcoal);
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-teal-400);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Dark mode. The brand green is never used for text on petrol surfaces —
+     it fails contrast there. Teal is the dark-mode accent. */
+  .dark body {
+    background: var(--color-petrol-900);
+    color: var(--color-off-white);
+  }
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4 {
+    color: #ffffff;
+  }
+}
+
+/* WCAG 2.2 requirement, and a hard constraint for the government clients
+   who audit for it. Every animation on the site must honour this. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
