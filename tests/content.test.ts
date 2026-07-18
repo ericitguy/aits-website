@@ -11,7 +11,7 @@ import { services, getService } from "@/content/services";
 import { industries, getIndustry, industriesWithPages } from "@/content/industries";
 import { credentials, awards } from "@/content/credentials";
 import { engagements } from "@/content/engagements";
-import { projects, liveSites, caseStudies } from "@/content/projects";
+import { projects, liveSites, caseStudies, allWork } from "@/content/projects";
 import { courses } from "@/content/courses";
 import { siteConfig } from "@/content/site";
 
@@ -162,9 +162,20 @@ describe("engagements content", () => {
 
 describe("projects content", () => {
   it("every project passes the schema", () => {
-    for (const p of projects) {
+    for (const p of allWork) {
       const result = projectSchema.safeParse(p);
       expect(result.success, `${p.slug}: ${JSON.stringify(result.error?.issues)}`).toBe(true);
+    }
+  });
+
+  it("has unique slugs across live sites and case studies", () => {
+    const slugs = allWork.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("every live site URL is absolute and uses http(s)", () => {
+    for (const p of liveSites) {
+      expect(p.url, p.slug).toMatch(/^https?:\/\//);
     }
   });
 
@@ -174,7 +185,7 @@ describe("projects content", () => {
   });
 
   it("anonymised case studies do not name a client", () => {
-    for (const p of caseStudies.filter((c) => !c.clientNamed)) {
+    for (const p of allWork.filter((c) => !c.clientNamed)) {
       expect(p.title.toLowerCase()).not.toMatch(/ltd|limited|plc|inc\b/);
     }
   });
@@ -185,7 +196,7 @@ describe("projects content", () => {
    * that gets a consultancy caught out by a technical buyer.
    */
   it("outcomes contain no numeric claims unless the client is named and verified", () => {
-    for (const p of projects.filter((x) => !x.clientNamed)) {
+    for (const p of allWork.filter((x) => !x.clientNamed)) {
       for (const outcome of p.outcomes) {
         expect(outcome, `unverifiable metric in ${p.slug}: "${outcome}"`).not.toMatch(/\d+\s?%/);
       }

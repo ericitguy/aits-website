@@ -28,14 +28,19 @@ export function Header() {
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-6">
         <Link href="/" className="flex shrink-0 items-center" aria-label="AITS home">
-          {/* Interim wordmark — replace with the real asset. See public/logo-aits.svg. */}
+          {/*
+            The supplied logo is a JPEG with an opaque white background, so
+            on dark surfaces it sits on a white chip rather than showing a
+            white rectangle. Replace with a transparent SVG or PNG and the
+            dark: classes here can be dropped.
+          */}
           <Image
-            src="/logo-aits.svg"
+            src="/logo-aits.jpg"
             alt="Appiah Information Technology Systems"
-            width={150}
-            height={48}
+            width={720}
+            height={300}
             priority
-            className="h-11 w-auto dark:brightness-0 dark:invert"
+            className="h-12 w-auto dark:rounded-md dark:bg-white dark:px-2 dark:py-1"
           />
         </Link>
 

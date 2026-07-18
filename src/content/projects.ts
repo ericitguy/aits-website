@@ -63,29 +63,108 @@ export const projects: Project[] = [
   },
 ];
 
-/*
- * TODO(eric): add live site entries once public URLs are supplied.
- * These render as a screenshot-and-link grid on /work. Shape:
+/**
+ * Live sites, supplied by Eric on 2026-07-18 and each verified as
+ * returning HTTP 200.
  *
- * {
- *   slug: "client-site-name",
- *   title: "Client Site Name",
- *   kind: "live-site",
- *   sector: "Education",
- *   summary: "One line on what the site does.",
- *   url: "https://example.com",
- *   clientNamed: true,
- *   challenge: null,
- *   approach: null,
- *   outcomes: [],
- *   technologies: ["WordPress"],
- * }
+ * Summaries describe the work AITS did rather than characterising the
+ * client's business, which keeps every statement to something we can
+ * stand behind without the client having reviewed the copy.
  */
-
-export const liveSites: Project[] = projects.filter((p) => p.kind === "live-site");
+export const liveSites: Project[] = [
+  {
+    slug: "skyboom-ghana",
+    title: "Skyboom Ghana Limited",
+    kind: "live-site",
+    sector: "Telecommunications",
+    summary:
+      "Corporate website for a Ghanaian-owned telecom infrastructure company, with ongoing hosting and maintenance.",
+    url: "https://www.skyboomgh.com",
+    clientNamed: true,
+    challenge: null,
+    approach: null,
+    outcomes: [],
+    technologies: ["WordPress", "Managed VPS", "SSL/TLS"],
+  },
+  {
+    slug: "adisadel-digital-museum",
+    title: "Adisco Digital Museum",
+    kind: "live-site",
+    sector: "Education and Heritage",
+    summary:
+      "A digital museum and archive platform for an alumni community, covering design, build, hosting, and maintenance.",
+    url: "http://adisadelmuseum.com",
+    clientNamed: true,
+    technologies: ["WordPress", "Managed hosting"],
+    challenge: null,
+    approach: null,
+    outcomes: [],
+  },
+  {
+    slug: "grapa-company",
+    title: "Grapa Company Ltd",
+    kind: "live-site",
+    sector: "Construction and Real Estate",
+    summary:
+      "Corporate website for a general supply, construction, and real estate business, with ongoing site maintenance.",
+    url: "https://grapagh.com",
+    clientNamed: true,
+    technologies: ["WordPress", "Managed hosting", "SSL/TLS"],
+    challenge: null,
+    approach: null,
+    outcomes: [],
+  },
+  {
+    slug: "eriniksemit",
+    title: "ErinikSemit",
+    kind: "live-site",
+    sector: "Retail and Equipment",
+    summary:
+      "Product and e-commerce website for a currency-handling equipment supplier, including hosting and maintenance.",
+    url: "https://eriniksemit.com",
+    clientNamed: true,
+    technologies: ["WordPress", "WooCommerce", "Managed hosting"],
+    challenge: null,
+    approach: null,
+    outcomes: [],
+  },
+  {
+    slug: "alios-company",
+    title: "Alios Company",
+    kind: "live-site",
+    // TODO(eric): confirm this client's sector and I will refine the copy.
+    sector: "Corporate",
+    summary:
+      "Corporate website design, build, hosting, and ongoing maintenance for a Ghanaian business.",
+    url: "https://alioscompany.com",
+    clientNamed: true,
+    technologies: ["WordPress", "Managed hosting"],
+    challenge: null,
+    approach: null,
+    outcomes: [],
+  },
+  {
+    slug: "biorythm",
+    title: "Biorythm",
+    kind: "live-site",
+    // TODO(eric): confirm this client's sector and I will refine the copy.
+    sector: "Corporate",
+    summary:
+      "Corporate website design, build, hosting, and ongoing maintenance for a Ghanaian business.",
+    url: "https://biorythm28.com",
+    clientNamed: true,
+    technologies: ["WordPress", "Managed hosting"],
+    challenge: null,
+    approach: null,
+    outcomes: [],
+  },
+];
 export const caseStudies: Project[] = projects.filter((p) => p.kind === "case-study");
+
+/** Everything shown on /work, live sites first. */
+export const allWork: Project[] = [...liveSites, ...caseStudies];
 
 /** Distinct sectors present in the portfolio, for the /work filter. */
 export const projectSectors: string[] = Array.from(
-  new Set(projects.map((p) => p.sector)),
+  new Set(allWork.map((p) => p.sector)),
 ).sort();
