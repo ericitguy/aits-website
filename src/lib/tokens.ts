@@ -10,6 +10,8 @@ export const tokens = {
   petrol900: "#0A3B4D",
   petrol800: "#0F4C63",
   petrol700: "#166480",
+  /** Button hover. Darker than green700, so hover never reduces contrast. */
+  green800: "#094D23",
   /** Button-safe green. White on green600 fails WCAG AA; this passes. */
   green700: "#0B6F32",
   /** Brand green, sampled from the logo. Large text and surfaces only. */

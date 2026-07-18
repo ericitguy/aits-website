@@ -1,0 +1,35 @@
+<!--
+  INTERIM WORDMARK — NOT THE FINAL AITS LOGO.
+
+  Eric supplied the real logo as an image in conversation, but the file
+  itself has not yet been added to the repository. This is a typographic
+  stand-in using the gradient sampled from that logo (#0E8A3E → #0F4C63)
+  so the header renders correctly.
+
+  TO REPLACE: drop the real asset in as public/logo-aits.svg (preferred)
+  or public/logo-aits.png, and update the <Image> src in
+  src/components/layout/Header.tsx if the extension differs.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 72" role="img" aria-label="AITS — Appiah Information Technology Systems">
+  <defs>
+    <linearGradient id="aitsBrand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0E8A3E"/>
+      <stop offset="100%" stop-color="#0F4C63"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circuit-node motif, echoing the supplied mark. The full company
+       name is omitted: at header size it is illegible, and the accessible
+       name on the <svg> carries it for screen readers regardless. -->
+  <g fill="none" stroke="#0E8A3E" stroke-width="3.5">
+    <circle cx="13" cy="17" r="6.5"/>
+    <circle cx="13" cy="36" r="6.5"/>
+    <circle cx="13" cy="55" r="6.5"/>
+    <path d="M19.5 17h14M19.5 36h14M19.5 55h14"/>
+  </g>
+
+  <text x="42" y="53"
+        font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif"
+        font-size="52" font-weight="800" letter-spacing="-1.5"
+        fill="url(#aitsBrand)">AITS</text>
+</svg>
