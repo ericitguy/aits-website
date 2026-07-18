@@ -16,6 +16,32 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Book a Consultation" })).toBeDefined();
   });
 
+  /**
+   * Regression: tailwind-merge treated our custom font sizes (text-small,
+   * text-body) as text-COLOUR utilities and stripped text-white from the
+   * merged class list, shipping buttons at 2.65:1 contrast. The class
+   * string looked right in isolation — only the merged output was wrong.
+   */
+  it("keeps its text colour after class merging at every size", () => {
+    for (const size of ["sm", "md", "lg"] as const) {
+      const { unmount } = render(
+        <Button size={size} className="hidden sm:inline-flex">
+          Book a Consultation
+        </Button>,
+      );
+      expect(
+        screen.getByRole("button").className,
+        `primary/${size} lost text-white after merge`,
+      ).toContain("text-white");
+      unmount();
+    }
+  });
+
+  it("keeps the onDark variant's dark text after merging", () => {
+    render(<Button variant="onDark">Subscribe</Button>);
+    expect(screen.getByRole("button").className).toContain("text-petrol-900");
+  });
+
   it("uses the AA-safe green for the primary variant, never the brand green", () => {
     render(<Button variant="primary">Go</Button>);
     const className = screen.getByRole("button").className;

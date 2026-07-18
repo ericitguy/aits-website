@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
 
 /**
  * Counts up to `to` once, when scrolled into view.
  *
  * The final value is the initial render output, so the real number is in
- * the HTML for crawlers, screen readers, and anyone without JavaScript.
- * The animation only ever counts up to a number that was already there.
+ * the server HTML for crawlers, screen readers, and anyone without
+ * JavaScript. The animation only ever counts up to a number that was
+ * already present.
  */
 export function Counter({
   to,
@@ -22,28 +22,45 @@ export function Counter({
   duration?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const reduce = useReducedMotion();
   const [value, setValue] = useState(to);
 
   useEffect(() => {
-    if (reduce || !inView) return;
+    const element = ref.current;
+    if (!element) return;
 
-    setValue(0);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
+
     let frame = 0;
-    const start = performance.now();
 
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      // Ease-out cubic: fast start, gentle settle.
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(to * eased));
-      if (progress < 1) frame = requestAnimationFrame(tick);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+
+        const start = performance.now();
+        const tick = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+          // Ease-out cubic: quick start, gentle settle.
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setValue(Math.round(to * eased));
+          if (progress < 1) frame = requestAnimationFrame(tick);
+        };
+
+        setValue(0);
+        frame = requestAnimationFrame(tick);
+      },
+      { rootMargin: "0px 0px -60px 0px" },
+    );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, reduce, to, duration]);
+  }, [to, duration]);
 
   return (
     <span ref={ref}>

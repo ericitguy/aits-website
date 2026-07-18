@@ -1,14 +1,18 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 /**
  * Scroll-triggered reveal: 20px rise over 500ms.
  *
- * Children are always rendered — animation adjusts opacity and transform
- * only. Content must never be gated behind JavaScript execution, or it
- * disappears for crawlers and anyone whose JS fails to load.
+ * Deliberately not using a motion library. The hidden state is applied in
+ * a layout effect rather than during render, so server and client produce
+ * identical markup — a library that renders `opacity: 0` inline on the
+ * client only causes a hydration mismatch, and React warns that such
+ * attributes "won't be patched up", which can strand content invisible.
+ *
+ * The progressive-enhancement consequence is the right one: without
+ * JavaScript, or before hydration, the content is simply visible.
  */
 export function Reveal({
   children,
@@ -19,19 +23,42 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
 
-  if (reduce) return <div className={className}>{children}</div>;
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
+
+    element.style.opacity = "0";
+    element.style.transform = "translateY(20px)";
+    element.style.transition = `opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform 500ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`;
+    element.style.willChange = "opacity, transform";
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry?.isIntersecting) return;
+        element.style.opacity = "1";
+        element.style.transform = "none";
+        // Reveal happens once. Release the observer and the compositor hint.
+        window.setTimeout(() => {
+          element.style.willChange = "auto";
+        }, 600 + delay * 1000);
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -80px 0px" },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [delay]);
 
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }

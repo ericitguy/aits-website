@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+/**
+ * Imported statically. Lazy-loading via next/dynamic was tried and showed
+ * no reliable benefit — repeat Lighthouse mobile runs of an identical
+ * build vary by roughly ten points (84/93/93), which is wider than the
+ * difference being tested. Static import is kept because it is simpler.
+ * If you revisit this, average several runs before drawing a conclusion.
+ */
 import { ParticleField } from "./ParticleField";
 
 interface Cta {
